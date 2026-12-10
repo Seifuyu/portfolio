@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+const description =
+  'Philip Li — HKU Design+ student working at the intersection of biosensing, making, and philosophy.';
+---
+
+<Base title="About" description={description}>
+  <article class="page about-layout">
+    <div class="about-layout__copy">
+      <h1>About</h1>
+      <div class="prose">
+        <p>
+          Philip Li is an undergraduate design major with an interest in biosensing.
+        </p>
+        <p>
+          Graduating from HKU BASc(Design+) in 2027, I have worked on interdisciplinary projects
+          combining biosensing capabilities into my design works. With a background in neuroscience,
+          I am interested in bringing non-invasive yet robust neuroimaging techniques
+          (e.g. electroencephalography (EEG)) beyond laboratory contexts into real-world applications.
+          My motivation to design with the human body as context is coupled with philosophical explorations
+          into the human condition, such as our internal perceptions, and interactions with other
+          individuals and the environment. Thus, the underlying groundwork of my work always revolves around our lived experience.
+        </p>
+        <p>
+          I enjoy learning through working, and am constantly improving my skills with new
+          methods of inquiry and prototyping, ranging from digital fabrication to electronics. 
+          Engaging with users and being critical about technology are also crucial aspects of my process.
+          Beyond design projects, you may find me working with neuroimaging experiments, playing
+          the flute, photographing, or being engrossed in a book related to philosophy or paleontology.
+        </p>
+        <h2> What am I working on now?</h2>
+        <p>
+          My ongoing design capstone project asks how we can make health wearables more adoptable by 
+          the elderly population. My experience with neuroimaging wearables showed that despite the increasing
+          availability of smart wearables, their features do not equate to improved quality of life of the 
+          general population. In short, accessibility does not mean adoptability. By inquiring individual lives and 
+          perspectives, my project aims to produce a solution inspired in material, form, and function that 
+          makes adoption seamless for our elders.
+        </p>
+      </div>
+    </div>
+
+    <figure class="about-aside__photos" aria-label="Portrait photographs">
+      <img
+        class="about-photo about-photo--one"
+        src="/portraits/philip1.jpg"
+        alt=""
+        width="400"
+        height="560"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        class="about-photo about-photo--two"
+        src="/portraits/philip2.jpg"
+        alt=""
+        width="720"
+        height="480"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        class="about-photo about-photo--three"
+        src="/portraits/philip3.jpeg"
+        alt=""
+        width="400"
+        height="560"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+
+    <ContactForm />
+  </article>
+</Base>

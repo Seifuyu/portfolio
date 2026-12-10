@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkStrip from '../components/WorkStrip.astro';
+import { getProjects } from '../lib/projects';
+
+const projects = (await getProjects()).filter((project) => project.data.featured);
+---
+
+<Base>
+  <WorkStrip projects={projects} />
+</Base>

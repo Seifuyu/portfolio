@@ -1,0 +1,70 @@
+---
+import ProjectKicker from './ProjectKicker.astro';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  heading: 'h1' | 'h2';
+  linkTitle?: boolean;
+}
+
+const { project, heading, linkTitle = false } = Astro.props;
+const Title = heading;
+const stills = project.data.stills ?? [];
+const href = `/projects/${project.id}`;
+---
+
+<div class="preview">
+  <ProjectKicker year={project.data.year} contributors={project.data.contributors} />
+  {
+    linkTitle ? (
+      <Title>
+        <a class="work-link" href={href}>
+          {project.data.title}
+        </a>
+      </Title>
+    ) : (
+      <Title>{project.data.title}</Title>
+    )
+  }
+  <p class="summary">{project.data.summary}</p>
+  {project.data.previewNote && <p class="preview-note">{project.data.previewNote}</p>}
+  {
+    stills.length > 0 && (
+      <div class="preview-bleed">
+        <div
+          class="preview-flow"
+          data-preview-flow
+          tabindex="-1"
+          aria-label={`${project.data.title}, preview images`}
+        >
+          <div class="preview-flow-track" data-preview-track>
+            <div class="preview-flow-set" data-preview-set>
+              {
+                stills.map((src, index) => (
+                  <img
+                    class="preview-flow-frame"
+                    src={src}
+                    alt=""
+                    width="1200"
+                    height="800"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    draggable="false"
+                  />
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+  <a class="see-more" href={href}>See more</a>
+</div>
+
+<script>
+  import { bindPreviewFlows } from '../lib/preview-flow';
+
+  bindPreviewFlows();
+  document.addEventListener('astro:page-load', () => bindPreviewFlows());
+</script>

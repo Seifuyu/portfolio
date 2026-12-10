@@ -1,0 +1,78 @@
+---
+import { toEmbedSrc } from '../lib/embed';
+
+interface Props {
+  player: 'loop' | 'embed';
+  src: string;
+  title: string;
+  poster?: string;
+  active?: boolean;
+}
+
+const { player, src, title, poster, active = true } = Astro.props;
+const embed = toEmbedSrc(src);
+const gif = player === 'loop' && /\.gif$/i.test(src);
+---
+
+{
+  player === 'loop' && gif ? (
+    <img class="loop" src={src} alt={`${title}, looping`} width="960" height="540" />
+  ) : player === 'loop' ? (
+    <video
+      class="loop"
+      data-loop
+      src={src}
+      poster={poster}
+      autoplay={active}
+      muted
+      loop
+      playsinline
+      preload={active ? 'metadata' : 'none'}
+      width="960"
+      height="540"
+      aria-label={`${title}, looping`}
+    />
+  ) : (
+    <div class="frame">
+      <iframe
+        src={active ? embed : undefined}
+        data-src={embed}
+        title={`${title} video`}
+        width="1600"
+        height="900"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+      />
+    </div>
+  )
+}
+
+<script>
+  const root = document.documentElement;
+  if (root.dataset.loopsBound !== 'true') {
+    root.dataset.loopsBound = 'true';
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const settle = () => {
+      document.querySelectorAll('video[data-loop]').forEach((node) => {
+        if (!(node instanceof HTMLVideoElement)) return;
+        if (node.closest('[hidden]')) {
+          node.pause();
+          return;
+        }
+        if (motion.matches) {
+          node.autoplay = false;
+          node.controls = true;
+          node.pause();
+        } else if (node.controls) {
+          node.controls = false;
+          node.play().catch(() => {});
+        }
+      });
+    };
+
+    settle();
+    motion.addEventListener('change', settle);
+  }
+</script>

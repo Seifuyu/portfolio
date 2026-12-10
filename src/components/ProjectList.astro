@@ -1,0 +1,25 @@
+---
+import ProjectPreview from './ProjectPreview.astro';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  projects: Project[];
+  empty?: string;
+}
+
+const { projects, empty = 'Nothing here yet.' } = Astro.props;
+---
+
+{
+  projects.length === 0 ? (
+    <p class="empty">{empty}</p>
+  ) : (
+    <ul class="works">
+      {projects.map((project) => (
+        <li class="work">
+          <ProjectPreview project={project} heading="h2" linkTitle />
+        </li>
+      ))}
+    </ul>
+  )
+}

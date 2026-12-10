@@ -1,0 +1,41 @@
+---
+import { contactAction } from '../site';
+import ContactFields from './ContactFields.astro';
+
+const action = contactAction();
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">Contact Me</h2>
+  {
+    action ? (
+      <form class="fields" method="post" action={action}>
+        <ContactFields />
+        <button class="submit" type="submit">Send</button>
+      </form>
+    ) : (
+      <form class="fields" data-placeholder-form>
+        <ContactFields />
+        <button class="submit" type="button" data-send>
+          Send
+        </button>
+        <p class="form-note" role="status">
+          This form is not connected yet, so a message stays on this page.
+        </p>
+      </form>
+    )
+  }
+</section>
+
+<script>
+  document.querySelectorAll('[data-placeholder-form]').forEach((form) => {
+    if (!(form instanceof HTMLFormElement) || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+    const button = form.querySelector('[data-send]');
+    const note = form.querySelector('.form-note');
+    button?.addEventListener('click', () => {
+      if (!form.reportValidity()) return;
+      if (note) note.textContent = 'Nothing was sent. This form is not connected yet.';
+    });
+  });
+</script>

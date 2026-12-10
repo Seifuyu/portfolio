@@ -1,0 +1,201 @@
+---
+import ContactForm from './ContactForm.astro';
+import ProjectPreview from './ProjectPreview.astro';
+import type { Project } from '../lib/projects';
+import { site } from '../site';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+
+function portrait(project: Project) {
+  return project.data.portrait ?? `/portraits/${project.id}.jpg`;
+}
+---
+
+{
+  projects.length === 0 ? (
+    <p class="empty page">Nothing selected yet.</p>
+  ) : (
+    <div class="home-reel" data-strip data-site-name={site.name}>
+      <p class="strip-prompt">Choose a Project!</p>
+      <div class="strip" data-scroller role="tablist" aria-label="Works">
+        {
+          projects.map((project) => (
+            <button
+              type="button"
+              class="strip-frame"
+              data-origin
+              data-id={project.id}
+              role="tab"
+              id={`tab-${project.id}`}
+              aria-controls={`panel-${project.id}`}
+              aria-selected="false"
+            >
+              <img
+                src={portrait(project)}
+                alt=""
+                width="404"
+                height="540"
+                draggable="false"
+              />
+              <span class="strip-caption">
+                <span class="strip-name">{project.data.title}</span>
+                {project.data.cardNote && (
+                  <span class="strip-card-note">{project.data.cardNote}</span>
+                )}
+                <span class="strip-year">{project.data.year}</span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="strip-stage">
+        {
+          projects.map((project) => (
+            <article
+              id={`panel-${project.id}`}
+              class="strip-panel"
+              role="tabpanel"
+              aria-labelledby={`tab-${project.id}`}
+              data-panel={project.id}
+              data-title={project.data.title}
+              hidden
+              inert
+            >
+              <ProjectPreview project={project} heading="h1" />
+            </article>
+          ))
+        }
+        <ContactForm />
+      </div>
+
+      <script is:inline>
+        (function () {
+          var raw = location.hash.replace(/^#/, '');
+          if (!raw) return;
+          var id = raw;
+          try {
+            id = decodeURIComponent(raw);
+          } catch (error) {
+            id = raw;
+          }
+          if (!/^[a-z0-9-]+$/.test(id)) return;
+          var panel = document.querySelector('[data-panel="' + id + '"]');
+          if (!panel) return;
+          document.querySelectorAll('[data-panel]').forEach(function (el) {
+            el.hidden = el !== panel;
+            if (el !== panel) el.setAttribute('inert', '');
+            else el.removeAttribute('inert');
+          });
+          document.querySelectorAll('[data-origin]').forEach(function (el) {
+            var on = el.getAttribute('data-id') === id;
+            el.setAttribute('aria-selected', on ? 'true' : 'false');
+            el.tabIndex = on ? 0 : -1;
+            el.classList.toggle('is-selected', on);
+          });
+        })();
+      </script>
+    </div>
+  )
+}
+
+<script>
+  const root = document.querySelector('[data-strip]');
+  if (root instanceof HTMLElement && root.dataset.bound !== 'true') {
+    root.dataset.bound = 'true';
+    const scroller = root.querySelector('[data-scroller]');
+    const siteName = root.dataset.siteName ?? '';
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (scroller instanceof HTMLElement) {
+      const currentId = () => {
+        const open = root.querySelector('[data-panel]:not([hidden])');
+        return open instanceof HTMLElement ? (open.dataset.panel ?? '') : '';
+      };
+
+      const syncMedia = (panel: HTMLElement, on: boolean) => {
+        panel.querySelectorAll('video').forEach((node) => {
+          if (!(node instanceof HTMLVideoElement)) return;
+          if (!on || motion.matches) {
+            node.pause();
+            if (motion.matches) node.controls = true;
+            return;
+          }
+          node.muted = true;
+          node.controls = false;
+          node.play().catch(() => {});
+        });
+        panel.querySelectorAll('iframe[data-src]').forEach((node) => {
+          if (!(node instanceof HTMLIFrameElement) || !on) return;
+          const source = node.dataset.src;
+          if (source && node.getAttribute('src') !== source) node.src = source;
+        });
+      };
+
+      const select = (id: string, updateHash: boolean) => {
+        const panel = root.querySelector(`[data-panel="${CSS.escape(id)}"]`);
+        if (!(panel instanceof HTMLElement)) return;
+        root.querySelectorAll('[data-panel]').forEach((node) => {
+          if (!(node instanceof HTMLElement)) return;
+          const on = node.dataset.panel === id;
+          node.hidden = !on;
+          node.inert = !on;
+          syncMedia(node, on);
+        });
+        root.querySelectorAll('[data-origin]').forEach((node) => {
+          if (!(node instanceof HTMLButtonElement)) return;
+          const on = node.dataset.id === id;
+          node.classList.toggle('is-selected', on);
+          node.setAttribute('aria-selected', on ? 'true' : 'false');
+          node.tabIndex = on ? 0 : -1;
+        });
+        if (panel.dataset.title && siteName) {
+          document.title = `${panel.dataset.title} — ${siteName}`;
+        }
+        if (updateHash) history.replaceState(null, '', `#${id}`);
+      };
+
+      scroller.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const button = target.closest('[data-id]');
+        if (!(button instanceof HTMLElement) || !button.dataset.id) return;
+        select(button.dataset.id, true);
+      });
+
+      scroller.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        const tabs = [...scroller.querySelectorAll('[data-origin]')].filter(
+          (node): node is HTMLButtonElement => node instanceof HTMLButtonElement,
+        );
+        if (tabs.length === 0) return;
+        const index = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+        const next =
+          index < 0
+            ? event.key === 'ArrowRight'
+              ? 0
+              : tabs.length - 1
+            : event.key === 'ArrowRight'
+              ? (index + 1) % tabs.length
+              : (index - 1 + tabs.length) % tabs.length;
+        const tab = tabs[next];
+        if (!tab?.dataset.id) return;
+        select(tab.dataset.id, true);
+        tab.focus();
+        event.preventDefault();
+      });
+
+      const id = currentId();
+      if (id) select(id, false);
+
+      window.addEventListener('hashchange', () => {
+        const raw = location.hash.replace(/^#/, '');
+        if (!/^[a-z0-9-]+$/.test(raw)) return;
+        select(raw, false);
+      });
+    }
+  }
+</script>

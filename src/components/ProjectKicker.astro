@@ -1,0 +1,18 @@
+---
+import { contributorNames } from '../lib/contributors';
+
+interface Props {
+  year: string;
+  contributors?: string;
+}
+
+const { year, contributors } = Astro.props;
+const names = contributorNames(contributors);
+---
+
+<p class="kicker">
+  <span>{year}</span>
+  {names.map((name) => (
+    <span>{name}</span>
+  ))}
+</p>

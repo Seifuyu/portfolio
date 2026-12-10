@@ -1,0 +1,71 @@
+---
+import { site } from '../site';
+
+const path = normalize(Astro.url.pathname);
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/projects', label: 'Projects' },
+];
+
+function normalize(value: string) {
+  if (value.length > 1 && value.endsWith('/')) return value.slice(0, -1);
+  return value;
+}
+
+function current(href: string) {
+  if (href === '/') return path === '/' ? 'page' : undefined;
+  return path === href || path.startsWith(`${href}/`) ? 'page' : undefined;
+}
+---
+
+<header class="site-header">
+  <a class="wordmark" href="/" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
+  <details class="menu" data-menu>
+    <summary>
+      <span data-menu-label>Menu</span>
+    </summary>
+    <nav aria-label="Pages">
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={current(link.href)}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </details>
+</header>
+
+<script>
+  const menu = document.querySelector('[data-menu]');
+  if (menu instanceof HTMLDetailsElement && menu.dataset.bound !== 'true') {
+    menu.dataset.bound = 'true';
+    const summary = menu.querySelector('summary');
+    const label = menu.querySelector('[data-menu-label]');
+    const nav = menu.querySelector('nav');
+    const main = document.getElementById('content');
+    const skip = document.querySelector('.skip');
+
+    const sync = () => {
+      const open = menu.open;
+      if (label) label.textContent = open ? 'Close' : 'Menu';
+      if (main) main.inert = open;
+      if (skip instanceof HTMLElement) skip.inert = open;
+    };
+
+    menu.addEventListener('toggle', sync);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        if (summary instanceof HTMLElement) summary.focus();
+      }
+    });
+
+    nav?.addEventListener('click', (event) => {
+      if (event.target === nav) menu.open = false;
+    });
+  }
+</script>

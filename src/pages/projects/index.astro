@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Selected moving-image work.">
+  <article class="page">
+    <h1>Projects</h1>
+    <ProjectList projects={projects} />
+  </article>
+</Base>
