@@ -49,30 +49,7 @@ const gif = player === 'loop' && /\.gif$/i.test(src);
 }
 
 <script>
-  const root = document.documentElement;
-  if (root.dataset.loopsBound !== 'true') {
-    root.dataset.loopsBound = 'true';
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  import { bindLoopVideos } from '../scripts/loop-videos';
 
-    const settle = () => {
-      document.querySelectorAll('video[data-loop]').forEach((node) => {
-        if (!(node instanceof HTMLVideoElement)) return;
-        if (node.closest('[hidden]')) {
-          node.pause();
-          return;
-        }
-        if (motion.matches) {
-          node.autoplay = false;
-          node.controls = true;
-          node.pause();
-        } else if (node.controls) {
-          node.controls = false;
-          node.play().catch(() => {});
-        }
-      });
-    };
-
-    settle();
-    motion.addEventListener('change', settle);
-  }
+  bindLoopVideos();
 </script>

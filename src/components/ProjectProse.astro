@@ -11,9 +11,11 @@ const { class: className } = Astro.props;
 </div>
 
 <script>
+  import { bindLoopVideos } from '../scripts/loop-videos';
   import { enhanceProseSections } from '../scripts/prose-sections';
 
   function run() {
+    bindLoopVideos();
     document
       .querySelectorAll<HTMLElement>('.project [data-prose-sections]')
       .forEach((root) => enhanceProseSections(root));
