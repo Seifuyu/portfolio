@@ -5,6 +5,7 @@ import ContactForm from '../../components/ContactForm.astro';
 import ModelViewerScript from '../../components/ModelViewerScript.astro';
 import ProjectKicker from '../../components/ProjectKicker.astro';
 import ProjectMedia from '../../components/ProjectMedia.astro';
+import ProjectProse from '../../components/ProjectProse.astro';
 import { getProjects, isProjectContentPending } from '../../lib/projects';
 
 export async function getStaticPaths() {
@@ -24,7 +25,12 @@ const hasPlayer =
   !contentPending && Boolean(project.data.player && project.data.src);
 ---
 
-<Base title={project.data.title} description={project.data.summary}>
+<Base
+  title={project.data.title}
+  description={project.data.summary}
+  pageBackground={project.data.pageBackground}
+  pageText={project.data.pageText}
+>
   <article class="page project">
     <ProjectKicker year={project.data.year} contributors={project.data.contributors} />
     <h1>{project.data.title}</h1>
@@ -49,9 +55,9 @@ const hasPlayer =
             )
           }
           {hasWriting && (
-            <div class="prose">
+            <ProjectProse>
               <Content />
-            </div>
+            </ProjectProse>
           )}
           {needsModelViewer && <ModelViewerScript />}
         </>

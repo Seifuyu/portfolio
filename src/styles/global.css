@@ -95,6 +95,38 @@ html {
   background: var(--paper);
 }
 
+html.page-theme {
+  --paper: var(--page-bg);
+  --ink: var(--page-text);
+  --quiet: color-mix(in srgb, var(--page-text) 70%, var(--page-bg));
+  --line: color-mix(in srgb, var(--page-text) 38%, var(--page-bg));
+  --wash: color-mix(in srgb, var(--page-text) 14%, var(--page-bg));
+  --model-viewer-bg: var(--page-bg);
+  background: var(--page-bg);
+  color: var(--page-text);
+}
+
+html.page-theme body {
+  background: var(--page-bg);
+  color: var(--page-text);
+}
+
+html.page-theme ::selection {
+  background: color-mix(in srgb, var(--page-text) 28%, var(--page-bg));
+  color: var(--page-text);
+}
+
+html.page-theme :focus-visible {
+  outline-color: var(--page-text);
+}
+
+/* Transparent exports: match project page background, not --wash. */
+html.page-theme
+  .prose
+  :is(img, .row img, .grid-3x2 img, .grid-4x1 img, .grid-4x2 img, .beside img, .pair img) {
+  background: var(--page-bg);
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -362,8 +394,75 @@ h1.display {
   margin-top: var(--space-4);
 }
 
-.prose > h2 {
+.prose > h2,
+.prose > .prose-section {
   margin-top: var(--space-before-section);
+}
+
+.prose > .prose-section > summary > h2,
+.prose .beside > div > .prose-section > summary > h2 {
+  margin-top: 0;
+}
+
+.prose-section {
+  width: 100%;
+}
+
+.prose-section summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.prose-section summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose-section summary:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.prose-section summary::after {
+  content: '−';
+  float: right;
+  color: var(--quiet);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-eyebrow);
+  letter-spacing: var(--track-eyebrow);
+  line-height: var(--leading-section);
+}
+
+.prose-section:not([open]) summary::after {
+  content: '+';
+}
+
+.prose .prose-section__body > * + * {
+  margin-top: var(--space-4);
+}
+
+.prose .prose-section__body > h3,
+.prose .prose-section__body > h4 {
+  margin-top: var(--space-before-sub);
+}
+
+.prose .prose-section__body > h3 + *:not(h2):not(h3):not(h4),
+.prose .prose-section__body > h4 + *:not(h2):not(h3):not(h4) {
+  margin-top: var(--space-2);
+}
+
+.prose
+  .prose-section__body
+  > * + :is(img, .spread, .row, .row-fit, .grid-3x2, .grid-4x1, .grid-4x2, .beside, .pair) {
+  margin-top: var(--space-5);
+}
+
+.prose .beside > div > .prose-section > .prose-section__body > * + * {
+  margin-top: var(--space-4);
+}
+
+.prose .beside > div > .prose-section > .prose-section__body > h3 + *:not(h2):not(h3):not(h4),
+.prose .beside > div > .prose-section > .prose-section__body > h4 + *:not(h2):not(h3):not(h4) {
+  margin-top: var(--space-2);
 }
 
 .prose > h3,
@@ -380,7 +479,7 @@ h1.display {
   margin-top: var(--space-2);
 }
 
-.prose > * + :is(img, .spread, .row, .row-fit, .grid-3x2, .beside, .pair) {
+.prose > * + :is(img, .spread, .row, .row-fit, .grid-3x2, .grid-4x1, .grid-4x2, .beside, .pair) {
   margin-top: var(--space-5);
 }
 
@@ -490,6 +589,19 @@ h1.display {
   background: var(--wash);
 }
 
+.prose .row.row--equal.row--contain .row-cell img {
+  object-fit: contain;
+  background: var(--wash);
+}
+
+html.page-theme .prose .row.row--equal.row--contain .row-cell img {
+  background: var(--page-bg);
+}
+
+.prose .row.row--equal.row--tall > .row-cell {
+  height: clamp(20rem, 32vw, 28rem);
+}
+
 .prose .grid-3x2 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -504,6 +616,26 @@ h1.display {
   aspect-ratio: var(--grid-cell-aspect);
   height: auto;
   object-fit: cover;
+  object-position: center;
+  background: var(--wash);
+}
+
+.prose .grid-4x1,
+.prose .grid-4x2 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  max-width: none;
+}
+
+.prose .grid-4x1 img,
+.prose .grid-4x2 img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  aspect-ratio: var(--grid-cell-aspect);
+  height: auto;
+  object-fit: contain;
   object-position: center;
   background: var(--wash);
 }
@@ -594,6 +726,8 @@ h1.display {
 .prose .pair > * + *,
 .prose .row > * + *,
 .prose .grid-3x2 > * + *,
+.prose .grid-4x1 > * + *,
+.prose .grid-4x2 > * + *,
 .prose .beside > * + * {
   margin-top: 0;
 }
@@ -1000,7 +1134,9 @@ img.loop {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .prose .grid-3x2 {
+  .prose .grid-3x2,
+  .prose .grid-4x1,
+  .prose .grid-4x2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

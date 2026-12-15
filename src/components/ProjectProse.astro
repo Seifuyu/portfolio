@@ -1,0 +1,24 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['prose', className]} data-prose-sections>
+  <slot />
+</div>
+
+<script>
+  import { enhanceProseSections } from '../scripts/prose-sections';
+
+  function run() {
+    document
+      .querySelectorAll<HTMLElement>('.project [data-prose-sections]')
+      .forEach((root) => enhanceProseSections(root));
+  }
+
+  run();
+  document.addEventListener('astro:page-load', run);
+</script>

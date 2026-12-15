@@ -20,6 +20,16 @@ const projects = defineCollection({
     poster: z.string().optional(),
     portrait: z.string().optional(),
     stills: z.array(z.string().min(1)).optional(),
+    /** Full-page background on the project detail page (e.g. #785ca7). */
+    pageBackground: z
+      .string()
+      .regex(/^#[0-9a-fA-F]{6}$/)
+      .optional(),
+    /** Main text colour when `pageBackground` is set (e.g. #ffffff). */
+    pageText: z
+      .string()
+      .regex(/^#[0-9a-fA-F]{6}$/)
+      .optional(),
   }).refine((data) => !data.player || Boolean(data.src?.trim()), {
     message: 'src is required when player is set',
     path: ['src'],

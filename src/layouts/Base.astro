@@ -6,20 +6,27 @@ import { site } from '../site';
 interface Props {
   title?: string;
   description?: string;
+  pageBackground?: string;
+  pageText?: string;
 }
 
-const { title, description = site.intro } = Astro.props;
+const { title, description = site.intro, pageBackground, pageText } = Astro.props;
 const pageTitle = title ? `${title} — ${site.name}` : site.name;
+const pageTheme = pageBackground && pageText;
+const themeColor = pageBackground ?? '#ffffff';
+const bodyStyle = pageTheme
+  ? `--page-bg: ${pageBackground}; --page-text: ${pageText};`
+  : undefined;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={{ 'page-theme': pageTheme }} style={bodyStyle}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <!-- Keep this matched to --paper in src/styles/global.css -->
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content={themeColor} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
