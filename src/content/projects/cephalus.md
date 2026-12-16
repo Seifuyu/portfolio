@@ -13,4 +13,20 @@ stills:
   - /portraits/C3.png
  
 ---
+<h2>Context</h2>
+<p>
+  EEG signal processing is paramount for inferring legible information about the cognitive state, but this process
+  is often convoluted, and with so many options available in standard EEG signal processing toolboxes, it is not easy for novices
+  to pick up the robust techniques.
+</p>
+
+<p>
+  Cephalus is an ongoing research project that transforms these functions into legible node-based pipelines. The following paper is a draft, and has been 
+  accepted to CAADRIA 2027. 
+</p>
+
+<p>
+  <a href="/docs/cephalus-caadria.pdf" target="_blank" rel="noopener">Open the CAADRIA paper (PDF)</a>
+</p>
+<div class="pdf-frame" data-pdf="/docs/cephalus-caadria.pdf"></div>
 

@@ -123,7 +123,7 @@ html.page-theme :focus-visible {
 /* Transparent exports: match project page background, not --wash. */
 html.page-theme
   .prose
-  :is(img, .row img, .grid-3x2 img, .grid-4x1 img, .grid-4x2 img, .beside img, .pair img) {
+  :is(img, .row img, .grid-2x2 img, .grid-3x2 img, .grid-4x1 img, .grid-4x2 img, .beside img, .pair img) {
   background: var(--page-bg);
 }
 
@@ -452,7 +452,7 @@ h1.display {
 
 .prose
   .prose-section__body
-  > * + :is(img, video.loop, .spread, .row, .row-fit, .img-row--height-match, .prose-loops, .video-row--height-match, .grid-3x2, .grid-4x1, .grid-4x2, .beside, .pair) {
+  > * + :is(img, video.loop, .spread, .row, .row-fit, .img-row--height-match, .prose-loops, .video-row--height-match, .pdf-frame, .grid-2x2, .grid-3x2, .grid-4x1, .grid-4x2, .beside, .pair) {
   margin-top: var(--space-5);
 }
 
@@ -479,7 +479,7 @@ h1.display {
   margin-top: var(--space-2);
 }
 
-.prose > * + :is(img, video.loop, .spread, .row, .row-fit, .img-row--height-match, .prose-loops, .video-row--height-match, .grid-3x2, .grid-4x1, .grid-4x2, .beside, .pair) {
+.prose > * + :is(img, video.loop, .spread, .row, .row-fit, .img-row--height-match, .prose-loops, .video-row--height-match, .pdf-frame, .grid-2x2, .grid-3x2, .grid-4x1, .grid-4x2, .beside, .pair) {
   margin-top: var(--space-5);
 }
 
@@ -609,37 +609,46 @@ html.page-theme .prose .row.row--equal.row--contain .row-cell :is(img, video) {
 /* Matched image height, natural width (no equal columns, no letterbox bars). */
 .prose .img-row--height-match {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   align-items: flex-end;
   gap: var(--row-gap);
+  box-sizing: border-box;
   width: 100%;
-  max-width: var(--row-max-width);
+  max-width: 100%;
   margin-inline: auto;
+  overflow-x: clip;
   --img-row-h: clamp(11rem, 22vw, 18rem);
 }
 
-.prose .img-row--height-match img {
-  flex: 0 1 auto;
-  height: var(--img-row-h);
+.prose .img-row--height-match :is(img, video) {
+  flex: 0 0 auto;
+  height: var(--img-row-fit-h, var(--img-row-h));
   width: auto;
-  max-width: 100%;
+  max-width: none;
   display: block;
   background: transparent;
+  object-fit: contain;
+}
+
+.prose .img-row--height-match video {
+  background: var(--paper);
+}
+
+html.page-theme .prose .img-row--height-match video {
+  background: var(--page-bg);
 }
 
 .prose .img-row--height-match.img-row--compact {
-  flex-wrap: nowrap;
   --img-row-h: clamp(6.5rem, 12vw, 10rem);
 }
 
-.prose .img-row--height-match.img-row--compact img {
-  min-width: 0;
+.prose .img-row--height-match.img-row--large {
+  --img-row-h: clamp(18rem, 34vw, 30rem);
 }
 
-.prose .img-row--height-match.img-row--large {
-  flex-wrap: nowrap;
-  --img-row-h: clamp(16rem, 30vw, 26rem);
+.prose .img-row--height-match.img-row--xlarge {
+  --img-row-h: clamp(22rem, 42vw, 36rem);
 }
 
 .prose .prose-loops {
@@ -695,6 +704,40 @@ html.page-theme .prose .row.row--equal.row--contain .row-cell :is(img, video) {
 
 .prose .row.row--equal.row--tall > .row-cell {
   height: clamp(20rem, 32vw, 28rem);
+}
+
+.prose .grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  max-width: min(100%, var(--grid-max-width));
+  margin-inline: auto;
+}
+
+.prose .grid-2x2 img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  aspect-ratio: var(--grid-cell-aspect);
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  background: var(--wash);
+}
+
+.prose .grid-2x2 img.natural {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: none;
+  justify-self: center;
+  align-self: center;
+  background: transparent;
+}
+
+html.page-theme .prose .grid-2x2 img.natural {
+  background: transparent;
 }
 
 .prose .grid-3x2 {
@@ -820,6 +863,7 @@ html.page-theme .prose .row.row--equal.row--contain .row-cell :is(img, video) {
 
 .prose .pair > * + *,
 .prose .row > * + *,
+.prose .grid-2x2 > * + *,
 .prose .grid-3x2 > * + *,
 .prose .grid-4x1 > * + *,
 .prose .grid-4x2 > * + *,
@@ -1167,6 +1211,53 @@ img.loop {
 
 .frame iframe {
   height: 100%;
+}
+
+.prose .pdf-frame {
+  width: 100%;
+  max-width: none;
+  background: transparent;
+}
+
+.prose .pdf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  color: var(--quiet);
+  font-size: var(--text-eyebrow);
+}
+
+.prose .pdf-toolbar button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.prose .pdf-toolbar button:disabled {
+  cursor: default;
+  text-decoration: none;
+  opacity: 0.45;
+}
+
+.prose .pdf-stage {
+  width: 100%;
+  overflow: auto;
+  background: var(--paper);
+}
+
+.prose .pdf-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 /* Contact form */
