@@ -2,7 +2,7 @@
 title: The Astravatar
 summary: Studio Project - Augmented/Realities, HKU
 year: "01 - 04/2025"
-previewNote: What would our near future be like if augmented and extended realities become ubiqitious? Drawing inspiration from our desire to socially represent ourselves in social media, I ask, what if our minds could be physically represented as avatars? Using dry EEG from OpenBCI, a person's consciousness level is represented through AR, bridging technologies that are possible now with future speculation. 
+previewNote: What would our near future be like if augmented and extended realities become ubiquitous? Drawing inspiration from our desire to socially represent ourselves in social media, I ask, what if our minds could be physically represented as avatars? Using dry EEG from OpenBCI, a person's consciousness level is represented through AR, bridging technologies that are possible now with future speculation. 
 cardNote: What if your mind has its own avatar?
 order: 2
 featured: true
@@ -64,7 +64,7 @@ stills:
 
 <h3>Data streaming and transformations</h3>
 <p>
-    To establish streaming stability, as well as to show a proof of concept that the data mediates changes in an external envrironment, the EEG
+    To establish streaming stability, as well as to show a proof of concept that the data mediates changes in an external environment, the EEG
     data was streamed through Lab Streaming Layer (LSL) into a local Excel document, with the data being live streamed into
     Grasshopper by using GhExcel.
 </p>
@@ -97,7 +97,7 @@ stills:
 <h3>Setting up the avatar</h3>
 <p>
     Moving beyond a sphere as visualisation, an avatar was conceptualised and modelled based on a popular video game Sky, 
-    drawing on its plainess as an avatar for anyone to be able to juxtapose themselves on it.
+    drawing on its plainness as an avatar for anyone to be able to juxtapose themselves on it.
 </p>
 <p>
     Beyond the avatar itself, neighbouring components were conceptualised and designed in Unity to act as environmental cues towards the incoming signals.
@@ -133,7 +133,7 @@ stills:
 </p>
 
 <p>
-    <i>Disclaimer: In reality, the engagement index is unable to discretely separate the levels of consciousness into 7 categories. At best it indicates a coarse, 
+    <i>Disclaimer: In reality, the engagement index is unable to distinctly separate the levels of consciousness into 7 categories. At best it indicates a coarse, 
     continuous arousal level, with lower values consistent with drowsiness and higher values with greater engagement.</i>
 </p>
 

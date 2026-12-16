@@ -34,7 +34,7 @@ stills:
     <p>
       This project is part of Unanchored Harbour, a dance and architectural exhibition by Passoverdance,
       that examines how residences transform into personal "harbours" imprinted with daily life and a sense of belonging.
-      Based on this curatorial vision, this project drew inspiration from Dick Clark's Mablibu residence,
+      Based on this curatorial vision, this project drew inspiration from Dick Clark's Malibu residence,
       a Flintstones-inspired home situated near the Santa Monica Mountains National Recreation Area.
     </p>
     <p>
@@ -49,7 +49,7 @@ stills:
 <h2>Inquiry</h2>
 <p>
   Like Dick Clark's house, many nature-oriented residences are designed to blend together with nature. But by doing so,
-  are we respecting nature, or just using it as a guise to fulfill an artifical life suited to our desires?
+  are we respecting nature, or just using it as a guise to fulfill an artificial life suited to our desires?
 </p>
 
 <h2>Process</h2>
@@ -104,8 +104,8 @@ stills:
 
 <h3>Man's Sojourn</h3>
 <p>
-  This residence is merely a sojourn, not a permanent residence. Often times, when we seek to pursue relaxation in nature,
-  it is not easy to abandon the artifical comfort that we have created for ourselves. Man's sojourn asks viewers to focus on the
+  This residence is merely a sojourn, not a permanent residence. Oftentimes, when we seek to pursue relaxation in nature,
+  it is not easy to abandon the artificial comfort that we have created for ourselves. Man's sojourn asks viewers to focus on the
   contrast of natural and man-made elements in this model. One reading may see it as an idyllic countryside lifestyle, while another
   may reveal something entirely different.
 </p>

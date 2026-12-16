@@ -24,7 +24,7 @@ stills:
 </p>
 <p>
   In this workshop, secondary school students were required to build upon their identified wellbeing needs, and thus, create physical models
-  catered to a designated space in the school, in which during later stages of the design phase, a spatial installation will be designed and constructured.
+  catered to a designated space in the school, in which during later stages of the design phase, a spatial installation will be designed and constructed.
 </p>
 <p>
   JCGSS's designated site is a multi-purpose room, that uniquely has a column in the middle of the room, disrupting a conventional usage of the space,
@@ -38,7 +38,7 @@ stills:
 
 <h2>Development</h2>
 <p>
-  The modular building blocks were designed with the unqiue space in mind, and is inspired by traditional Rubik's Snake due to its
+  The modular building blocks were designed with the unique space in mind, and were inspired by traditional Rubik's Snake due to its
   unconventional twisting capability and irregular shapes, which would be helpful in stimulating the students' creativity when building. 
 </p>
 <div class="img-row--height-match img-row--large">

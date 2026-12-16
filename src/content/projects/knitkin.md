@@ -1,7 +1,7 @@
 ---
 title: KnitKin
 summary: Studio Project - Know Knot Knit; HKU
-previewNote: Parents with new-borns struggle with balancing health and work performance in order to monitor baby sleep quality. Using fabric as a critical medium with digital knitting as the practical method, a speculative design is proposed to connect parents and new-borns biologically, yet maintaining physically comfort.
+previewNote: Parents with new-borns struggle with balancing health and work performance in order to monitor baby sleep quality. Using fabric as a critical medium with digital knitting as the practical method, a speculative design is proposed to connect parents and new-borns biologically, yet maintaining physical comfort.
 year: "09 - 12/2025"
 cardNote: How can we use smart knitting to improve sleep quality for parents of new-borns?
 order: 1
@@ -25,7 +25,7 @@ stills:
 <h2>Context</h2>
 <p>
     In the earliest stages of child development, parental affection is vital for healthy growth, such as through co-sleeping with new-borns, 
-    a biologically innate action that drives oxcytocin levels while decreasing cortisol amounts in both parent and child. However, co-sleeping
+    a biologically innate action that drives oxytocin levels while decreasing cortisol amounts in both parent and child. However, co-sleeping
     poses infant safety issues, thus many parents opt to use bedside cribs while remaining hyper alert throughout the night to their children's micro-movements.
     This is unsustainable in Hong Kong for both parent and child, as maternity leave is months shorter than the postnatal care period, with paternity leave numbering in days.
 </p>
@@ -42,7 +42,7 @@ stills:
 </p>
 <p>
     <b>My proposal is a bidirectional feedback mechanism that actuates both parent and child's heartbeats to each other.</b> The technology is not tough, but 
-    how can technology find its way <i>comfortably</i> and <i>naturally</i> into their lives instead of acting as a cold, articifical add-on?
+    how can technology find its way <i>comfortably</i> and <i>naturally</i> into their lives instead of acting as a cold, artificial add-on?
 </p>
 
 <h2>Concept and Experimentation</h2>
@@ -52,7 +52,7 @@ stills:
     at HKU, digital knitting had become a possible medium to work with instead of traditional 'cold' materials'
 </p>
 <p>
-    I explored fundemental knitting with everyday objects, as well as exploring how everyday clothing is made.
+    I explored fundamental knitting with everyday objects, as well as exploring how everyday clothing is made.
 </p>
 
 <div class="row row--3">
@@ -98,11 +98,11 @@ stills:
   <div>
     <p>
       When we translate signals through garments, how do we design them with intention? 
-      Drawing from existing neuroscientifc literature, target areas and nerves include -
+      Drawing from existing neuroscientific literature, target areas and nerves include -
     </p>
     <p>
       <b>1. C-tactile afferents (forearms)</b> <p>
-      Specialised nerve fibres in hair skin that detect slow, gentle stroking, and is responsible for triggering oxcytocin release.</p>
+      Specialised nerve fibres in hairy skin that detect slow, gentle stroking, and is responsible for triggering oxytocin release.</p>
     </p>
     <p>
       <b>2. Pacinian corpuscles (chest; sternum)</b><p>
@@ -138,7 +138,7 @@ stills:
 
 <h3>Stroking actuation</h3>
 <p>
-    Threads were inserted into throughout the ventral rib knits, which when contracted with a mechanical mechanism, pulls onto the dorsal pattern designed
+    Threads were inserted throughout the ventral rib knits, which when contracted with a mechanical mechanism, pulls onto the dorsal pattern designed
     to induce a stroking effect on the forearms of the baby. 
 </p>
 
@@ -169,7 +169,7 @@ stills:
     <p>2: Rib pattern for triggering stroking and anisotropic flexibility. (underarms)</p>
     <p>3: Radial pattern for consolidating heartbeat rhythms from vibration motor. (chest)</p>
     <p>4: Punctured ribs for breathability. (back)</p>
-    <p>5: Pouch pattern ribs for omni-direction flexibility. (legs)</p>
+    <p>5: Pouch pattern ribs for omni-directional flexibility. (legs)</p>
 </p>
 
 <div class="row row--5 row--equal row--contain">
@@ -194,7 +194,7 @@ stills:
 <p>
     Electronics placements are considered to be separable from the fabric, thus are nested between two layers. Further downsizing and PCB-making is possible,
     thus this proposal is merely a proof of concept.
-    <p>Main components used: microcontroller; vibration motor; shape-metal alloy (in replacement of bulky servo motors from prototyping); PPG sensor.
+    <p>Main components used: microcontroller; vibration motor; shape-memory alloy (in replacement of bulky servo motors from prototyping); PPG sensor.
     <p>Stronger threads for mechanical pulling are also proposed.</p>
 </p>
 
